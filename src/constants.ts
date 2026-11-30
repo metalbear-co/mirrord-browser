@@ -137,6 +137,8 @@ export const STRINGS = {
     MSG_PATTERN_COUNT: (n: number) => `${n} pattern${n === 1 ? '' : 's'}`,
 
     ERR_HEADER_REQUIRED: 'Header name and value are required',
+    ERR_INVALID_HEADER_NAME:
+        'Header name cannot contain spaces or ":". Put the value in its own field.',
     ERR_REMOVE_RULE: 'Failed to remove rule',
     ERR_SAVE_FAILED: 'Failed to save',
     ERR_NO_DEFAULTS: 'No defaults available',

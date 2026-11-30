@@ -4,6 +4,7 @@ import {
     parseRules,
     buildDnrRule,
     getDynamicRules,
+    isValidHeaderName,
     updateDynamicRules,
     storageGet,
     storageSet,
@@ -196,6 +197,14 @@ export function useHeaderRules() {
 
         if (!headerName.trim() || !headerValue.trim()) {
             setError(STRINGS.ERR_HEADER_REQUIRED);
+            return;
+        }
+
+        if (!isValidHeaderName(headerName.trim())) {
+            setError(STRINGS.ERR_INVALID_HEADER_NAME);
+            emitUserBlocked('header_rule_save_failed', 'user_action', {
+                error: 'invalid header name',
+            });
             return;
         }
 
