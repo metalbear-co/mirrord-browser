@@ -108,6 +108,13 @@ export function parseRules(
     }));
 }
 
+/** The characters RFC 9110 allows in a field name, which is what Chrome accepts in a rule. */
+const HEADER_NAME_RE = /^[!#$%&'*+\-.^_`|~0-9A-Za-z]+$/;
+
+export function isValidHeaderName(name: string): boolean {
+    return HEADER_NAME_RE.test(name);
+}
+
 export function buildDnrRule(
     header: string,
     value: string,
